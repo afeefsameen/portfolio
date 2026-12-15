@@ -2254,31 +2254,6 @@
                             <span class="hobby-pill">Mental Models</span>
                         </div>
                     </div>
-
-                    <div class="hobby-card">
-                        <div style="display: flex; flex-direction: column; gap: 1rem;">
-                            <div class="hobby-icon">🎧</div>
-                            <div>
-                                <h3 style="font-size: 1.25rem; margin-bottom: 0.35rem; color: #ffffff;">Music &amp; Spotify Embed</h3>
-                                <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">
-                                    Soundtracks and grooves that keep my workflow sharp and focused. Here's what I'm currently listening to on Spotify:
-                                </p>
-                            </div>
-                        </div>
-                        <div style="border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,0.5); margin: 0.5rem 0;">
-                            <iframe style="border-radius: 12px; display: block;"
-                                src="https://open.spotify.com/embed/track/4B9ea9mEIpJFGu9EM9OT6r?utm_source=generator&theme=0"
-                                width="100%" height="152" frameBorder="0" allowfullscreen=""
-                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                                loading="lazy" title="Spotify Track Embed">
-                            </iframe>
-                        </div>
-                        <div class="hobby-tags">
-                            <span class="hobby-pill">Spotify Embed</span>
-                            <span class="hobby-pill">Focus Grooves</span>
-                            <span class="hobby-pill">Curated Track</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -2354,9 +2329,7 @@
                                 <span>&rarr;</span>
                             </button>
 
-                            <div class="form-status" id="form-status">
-                                🚀 Message received! Thank you, Shaik Afeef Sameen will get back to you shortly.
-                            </div>
+                            <div class="form-status" id="form-status"></div>
                         </form>
                     </div>
                 </div>
@@ -2424,6 +2397,54 @@
                     if (!popover.contains(e.target) && !spotifyBtn.contains(e.target)) {
                         popover.classList.remove('active');
                         spotifyBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            const contactForm = document.getElementById('portfolio-contact-form');
+            const formStatus = document.getElementById('form-status');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('contact-name').value.trim();
+                    const fromEmail = document.getElementById('contact-email').value.trim();
+                    const subject = document.getElementById('contact-subject').value.trim();
+                    const message = document.getElementById('contact-message').value.trim();
+
+                    const toEmail = 'afeefsameen456@gmail.com';
+                    const fullBody = 'From: ' + name + ' (' + fromEmail + ')\n' +
+                                     'To: ' + toEmail + '\n\n' +
+                                     message;
+
+                    const params = new URLSearchParams({
+                        view: 'cm',
+                        fs: '1',
+                        to: toEmail,
+                        su: subject,
+                        body: fullBody
+                    });
+
+                    const gmailUrl = 'https://mail.google.com/mail/?' + params.toString();
+                    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+                    if (formStatus) {
+                        formStatus.classList.add('success');
+                        formStatus.innerHTML = '';
+
+                        const text = document.createTextNode('✉️ Opening Gmail with your message pre-filled. If it did not open, ');
+                        const link = document.createElement('a');
+                        link.href = gmailUrl;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.textContent = 'click here to open Gmail';
+                        link.style.color = '#ffffff';
+                        link.style.textDecoration = 'underline';
+
+                        formStatus.appendChild(text);
+                        formStatus.appendChild(link);
+                        formStatus.appendChild(document.createTextNode('.'));
                     }
                 });
             }
